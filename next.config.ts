@@ -23,6 +23,9 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
+        // The homepage is the static "every world starts as an egg" page in public/home.
+        // The previous React homepage is still available at /classic.
+        { source: "/", destination: "/home/index.html" },
         { source: "/egg", destination: "/egg/index.html" },
         { source: "/egg/", destination: "/egg/index.html" },
         { source: "/join", destination: "/join/index.html" },
