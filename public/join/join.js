@@ -1,4 +1,4 @@
-// /join: the cohort landing page. The cohort part of /egg/egg.js without the egg, dragon or share sheet.
+// /join: the cohort landing page (originally split out of the old /egg page, now removed).
 (() => {
 'use strict';
 const $ = s => document.querySelector(s);
