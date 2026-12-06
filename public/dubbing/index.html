@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.svg">
+<title>Dub MYTHRA in your language · MYTHRA Studios</title>
+<meta name="description" content="Official dubbing and language licensing for MYTHRA films. Dub The Mother's Monster for your audience, with credit and a share of the revenue.">
+<meta property="og:title" content="Dub MYTHRA in your language">
+<meta property="og:description" content="Official dubbing and language licensing for MYTHRA films.">
+<meta property="og:image" content="https://mythrafilm.com/images/film.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,700;0,900;1,900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* IDEA one film, many voices: a dubbing desk where partners pick a language and a deal
+   COLOUR night #07090F, ink #F5EFE3, gold #F2B84B, pink #F0B8DA (same as the homepage)
+   TYPE Nunito 900 display + Inter text */
+:root{color-scheme:dark;--bg:#07090F;--ink:#F5EFE3;--mut:#C9C1B0;--gold:#F2B84B;--pink:#F0B8DA;--card:#0d1220;--line:rgba(245,239,227,.16)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(#07090Ff2,#07090Fcc);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px}
+.brand{font:900 22px/1 Nunito,sans-serif;letter-spacing:.06em;text-decoration:none}
+.brand span{font-size:11px;letter-spacing:.3em;color:var(--gold);margin-left:8px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:14px;padding:9px 14px;border-radius:999px}
+nav a:hover{background:#ffffff14}
+nav a.cta{background:var(--gold);color:#07090F;font-weight:600}
+@media(max-width:640px){nav a:not(.cta){display:none}}
+h1,h2,h3{font-family:Nunito,sans-serif;font-weight:900;letter-spacing:-.03em;line-height:1.04;margin:0 0 16px}
+h1{font-size:clamp(44px,7.4vw,100px)}
+h2{font-size:clamp(32px,4.4vw,56px)}
+h3{font-size:24px;letter-spacing:-.01em}
+em{font-style:italic;color:var(--gold)}
+p{margin:0 0 14px;color:var(--mut)}
+.kick{font:600 13px/1 Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--pink);margin:0 0 16px}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--ink)}
+.btn{display:inline-block;text-decoration:none;padding:15px 22px;border-radius:999px;font:600 16px/1 Inter,sans-serif;border:1px solid var(--ink);color:var(--ink);background:none;cursor:pointer;transition:transform .2s}
+.btn.g{background:var(--gold);border-color:var(--gold);color:#07090F}
+.btn:hover{transform:scale(1.04)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+section{padding:clamp(64px,10vw,120px) 0}
+section+section{border-top:1px solid var(--line)}
+
+/* hero */
+.hero{position:relative;padding-top:clamp(56px,9vw,110px);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07090F 0%,#07090Fe6 38%,#07090F80 70%,#07090Fb3 100%),linear-gradient(0deg,#07090F 0%,#07090F00 45%),url(/images/film.webp) center 30%/cover no-repeat;z-index:-1}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:end}
+@media(max-width:880px){.hero .wrap{grid-template-columns:1fr}.hero::before{background:linear-gradient(0deg,#07090F 0%,#07090Fd9 55%,#07090F80 100%),url(/images/film.webp) 30% 30%/cover no-repeat}}
+.voices{border:1px solid var(--line);border-radius:28px;background:#07090Fcc;backdrop-filter:blur(10px);padding:22px}
+.voices .t{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut);margin-bottom:12px}
+.voices .t b{color:var(--ink);font-weight:600}
+.lang{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.lang .nm{flex:1;font-weight:600}
+.lang .nm small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+.wave{display:flex;gap:3px;align-items:center;height:22px}
+.wave i{display:block;width:3px;border-radius:2px;background:var(--pink);animation:w 1.1s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.15s}.wave i:nth-child(3){animation-delay:.3s}.wave i:nth-child(4){animation-delay:.45s}.wave i:nth-child(5){animation-delay:.6s}
+@keyframes w{0%,100%{height:5px}50%{height:22px}}
+.pill{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.pill.open{background:#F2B84B22;color:var(--gold);border:1px solid #F2B84B66}
+.pill.live{background:#3DDC9722;color:#7BE8B6;border:1px solid #3DDC9766}
+.proof{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.proof div{border:1px solid var(--line);border-radius:20px;padding:12px 16px;background:#0d1220cc}
+.proof b{display:block;font:900 28px/1 Nunito,sans-serif}
+.proof span{font-size:13px;color:var(--mut)}
+
+/* deals */
+.deals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px}
+@media(max-width:900px){.deals{grid-template-columns:1fr}}
+.deal{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:28px;padding:26px;background:var(--card)}
+.deal.hot{border-color:#F2B84B88;background:radial-gradient(120% 120% at 0% 0%,#2b1f08 0%,#0d1220 60%)}
+.deal .tag{align-self:flex-start;margin-bottom:14px}
+.deal ul{list-style:none;padding:0;margin:4px 0 20px;display:grid;gap:8px;flex:1}
+.deal li{padding-left:24px;position:relative;color:var(--ink);font-size:15px}
+.deal li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
+.deal .who{font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:14px;margin:0 0 16px}
+.deal .money{font:900 20px/1.2 Nunito,sans-serif;color:var(--gold);margin:0 0 12px}
+
+/* steps */
+.steps{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:s}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+.steps li{border:1px solid var(--line);border-radius:22px;padding:18px;background:var(--card);counter-increment:s}
+.steps li::before{content:"0" counter(s);display:block;font:900 26px/1 Nunito,sans-serif;color:var(--pink);margin-bottom:10px}
+.steps b{display:block;margin-bottom:4px}
+.steps span{font-size:14px;color:var(--mut)}
+
+/* rules */
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+@media(max-width:760px){.rules{grid-template-columns:1fr}}
+.rules div{border:1px solid var(--line);border-radius:24px;padding:22px;background:var(--card)}
+.rules ul{margin:0;padding-left:20px;display:grid;gap:6px;color:var(--ink);font-size:15px}
+.rules .no h3{color:var(--pink)}
+
+/* form */
+.apply .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px}
+@media(max-width:880px){.apply .wrap{grid-template-columns:1fr}}
+form{border:1px solid #F2B84B66;border-radius:28px;padding:clamp(20px,3vw,32px);background:radial-gradient(120% 140% at 0% 0%,#2b1f08 0%,#0d1220 55%)}
+fieldset{border:0;padding:0;margin:0 0 18px}
+legend{font-weight:600;margin-bottom:10px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.opts label{cursor:pointer}
+.opts input{position:absolute;opacity:0}
+.opts span{display:block;height:100%;border:1px solid var(--line);border-radius:18px;padding:12px 14px;font-size:14px;color:var(--mut)}
+.opts span b{display:block;color:var(--ink);font-size:15px}
+.opts input:checked+span{border-color:var(--gold);background:#F2B84B1a}
+.opts input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+label.f{display:block;font-size:13px;color:var(--mut)}
+label.f input,label.f select,label.f textarea{display:block;width:100%;margin-top:6px;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:#07090F;color:var(--ink);font:16px/1.4 Inter,sans-serif}
+label.f textarea{min-height:110px;resize:vertical}
+label.f input:focus,label.f select:focus,label.f textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.full{grid-column:1/-1}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mut);margin:16px 0}
+.chk input{margin-top:3px;accent-color:var(--gold)}
+.hp{position:absolute;left:-9999px}
+#msg{margin:12px 0 0;font-size:15px;min-height:1.4em}
+#msg.ok{color:#7BE8B6}#msg.err{color:#ff9d9d}
+footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:14px;color:#9b937f}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer a{color:var(--mut)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="/">MYTHRA<span>DUBBING</span></a>
+  <nav aria-label="Page"><a href="#deals">Deals</a><a href="#how">How it works</a><a href="#rules">Rules</a><a class="cta" href="#apply">Apply to dub</a></nav>
+</div></header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kick">Official dubbing &amp; language rights</p>
+      <h1>One film. <em>Your voice.</em></h1>
+      <p class="lead">The world is asking to watch MYTHRA in its own language. Dub The Mother's Monster with us, officially, and earn from every view in your language.</p>
+      <div class="btns"><a class="btn g" href="#apply">Apply to dub</a><a class="btn" href="#deals">See the deals</a></div>
+      <div class="proof">
+        <div><b>1B+</b><span>reported worldwide views</span></div>
+        <div><b>55M</b><span>YouTube, first 7 days</span></div>
+        <div><b>2</b><span>chapters released</span></div>
+      </div>
+    </div>
+    <div class="voices" aria-label="Languages">
+      <div class="t"><b>The Mother's Monster</b><span>Language desk</span></div>
+      <div class="lang"><div class="nm">English<small>Original</small></div><span class="pill live">Live</span></div>
+      <div class="lang"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="nm">Hindi<small>Largest audience</small></div><span class="pill open">Open</span></div>
+      <div class="lang"><div class="nm">Arabic<small>MENA</small></div><span class="pill open">Open</span></div>
+      <div class="lang"><div class="nm">Spanish · Portuguese<small>LATAM, Brazil</small></div><span class="pill open">Open</span></div>
+      <div class="lang"><div class="nm">Indonesian · Turkish · Bengali<small>And more</small></div><span class="pill open">Open</span></div>
+      <div class="lang"><div class="nm">Tamil · Telugu · Urdu<small>Regional</small></div><span class="pill open">Open</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="deals">
+  <div class="wrap">
+    <p class="kick">Three ways to work with us</p>
+    <h2>Pick the deal that <em>fits you.</em></h2>
+    <p class="lead">Every deal is for one language and a fixed time. The film, the characters and the story stay with MYTHRA.</p>
+    <div class="deals">
+      <article class="deal hot">
+        <span class="pill open tag">Most popular</span>
+        <h3>Official Dub Partner</h3>
+        <p>For dubbing studios and voice teams. You make the dub, we release it on the official MYTHRA channel as an audio track.</p>
+        <ul>
+          <li>Your studio credited on screen and in the description</li>
+          <li>A share of the revenue from your language's views</li>
+          <li>Promo clips and behind-the-scenes for your own channel</li>
+          <li>First call on the next chapters</li>
+        </ul>
+        <p class="money">Revenue share</p>
+        <p class="who">Best for: dubbing studios, voice artists, translators</p>
+        <a class="btn g" href="#apply" data-track="Official Dub Partner">Apply as a dub partner</a>
+      </article>
+      <article class="deal">
+        <span class="pill open tag">For channels</span>
+        <h3>Channel Language Licence</h3>
+        <p>For channels and networks that want MYTHRA in their language on their own channel, for a set time.</p>
+        <ul>
+          <li>Upload rights for one language</li>
+          <li>Licence fee plus a revenue share</li>
+          <li>Official MYTHRA artwork and trailer</li>
+          <li>Your channel listed as the official home of that language</li>
+        </ul>
+        <p class="money">Licence fee + revenue share</p>
+        <p class="who">Best for: YouTube channels, MCNs, Facebook pages</p>
+        <a class="btn" href="#apply" data-track="Channel Language Licence">Request a licence</a>
+      </article>
+      <article class="deal">
+        <span class="pill open tag">For broadcasters</span>
+        <h3>TV &amp; Streaming Rights</h3>
+        <p>For TV channels, OTT apps, airlines and local platforms that want the film in a territory.</p>
+        <ul>
+          <li>Licence by language, country and platform</li>
+          <li>Dub it yourself or use our official track</li>
+          <li>1 to 3 year terms</li>
+          <li>Monthly reporting</li>
+        </ul>
+        <p class="money">Minimum guarantee + revenue share</p>
+        <p class="who">Best for: TV, OTT, airlines, distributors</p>
+        <a class="btn" href="#apply" data-track="TV and Streaming Rights">Talk to us</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <p class="kick">How it works</p>
+    <h2>From request to release <em>in five steps.</em></h2>
+    <ol class="steps">
+      <li><b>Apply</b><span>Tell us your language, your team and the deal you want.</span></li>
+      <li><b>Sample</b><span>We send a 5-minute scene. You dub it so we can hear the quality.</span></li>
+      <li><b>Agreement</b><span>We agree the language, territory, term and revenue split in writing.</span></li>
+      <li><b>Deliver</b><span>You dub the full chapter. We check sync, mix and names.</span></li>
+      <li><b>Release &amp; earn</b><span>It goes live and you get paid with a report every month.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="wrap">
+    <p class="kick">Ground rules</p>
+    <h2>Simple rules that <em>protect everyone.</em></h2>
+    <div class="rules">
+      <div>
+        <h3>Every deal includes</h3>
+        <ul>
+          <li>A written agreement before any work starts</li>
+          <li>Approval of the script translation, casting and final mix by MYTHRA</li>
+          <li>Character names and the story kept as they are</li>
+          <li>Credit for your studio or channel</li>
+          <li>A clear revenue split and a monthly report</li>
+        </ul>
+      </div>
+      <div class="no">
+        <h3>Never included</h3>
+        <ul>
+          <li>Ownership of the film, the characters or the story</li>
+          <li>New stories, sequels, re-cuts or merchandise</li>
+          <li>Selling the rights on to anyone else</li>
+          <li>Content ID claims on MYTHRA's own videos</li>
+          <li>Uploading without a signed agreement</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="apply" id="apply">
+  <div class="wrap">
+    <div>
+      <p class="kick">Apply</p>
+      <h2>Bring MYTHRA to <em>your language.</em></h2>
+      <p class="lead">We read every request and reply within 5 working days.</p>
+      <p>Send a link to your past dubbing work or your channel. Requests with a sample are answered first.</p>
+      <p>Prefer email? Write to <a href="mailto:partner@mythrafilm.com?subject=Dubbing">partner@mythrafilm.com</a>.</p>
+    </div>
+    <form id="f" novalidate>
+      <fieldset>
+        <legend>What do you want to do?</legend>
+        <div class="opts">
+          <label><input type="radio" name="track" value="Official Dub Partner" checked><span><b>Dub partner</b>We release your dub</span></label>
+          <label><input type="radio" name="track" value="Channel Language Licence"><span><b>Channel licence</b>Upload on your channel</span></label>
+          <label><input type="radio" name="track" value="TV and Streaming Rights"><span><b>TV &amp; streaming</b>A territory licence</span></label>
+        </div>
+      </fieldset>
+      <div class="grid2">
+        <label class="f">Your name<input name="name" required autocomplete="name"></label>
+        <label class="f">Email<input name="email" type="email" required autocomplete="email"></label>
+        <label class="f">Studio, channel or company<input name="company" required autocomplete="organization"></label>
+        <label class="f">Your role<input name="role" required placeholder="Founder, voice director…"></label>
+        <label class="f">WhatsApp / phone with country code<input name="phone" type="tel" required placeholder="+92 300 1234567" autocomplete="tel"></label>
+        <label class="f">Country<input name="country" required autocomplete="country-name"></label>
+        <label class="f">Language(s) you want<input name="languages" required placeholder="Hindi, Tamil…"></label>
+        <label class="f">Where it will be shown<select name="platform"><option>YouTube</option><option>Facebook</option><option>TV</option><option>Streaming app (OTT)</option><option>Other</option></select></label>
+        <label class="f full">Link to your work or channel<input name="portfolio" type="url" placeholder="https://"></label>
+        <label class="f full">Tell us about your team and audience<textarea name="message" required placeholder="Team size, past projects, channel subscribers, when you could start…"></textarea></label>
+      </div>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="chk"><input type="checkbox" name="consent" required> I agree that MYTHRA can contact me about this request.</label>
+      <button class="btn g" type="submit">Send request →</button>
+      <p id="msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 MYTHRA Studios · Individual cinema.</span><span><a href="/">Home</a> · partner@mythrafilm.com</span></div></footer>
+
+<script>
+{
+const f=document.getElementById('f'),msg=document.getElementById('msg'),t0=Date.now();
+const rid=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
+document.querySelectorAll('[data-track]').forEach(a=>a.addEventListener('click',()=>{const r=f.querySelector(`input[name=track][value="${a.dataset.track}"]`);if(r)r.checked=true}));
+f.addEventListener('submit',async e=>{
+  e.preventDefault();msg.className='';
+  if(!f.checkValidity()){f.reportValidity();return}
+  const d=Object.fromEntries(new FormData(f));
+  const utm={};new URLSearchParams(location.search).forEach((v,k)=>{if(k.startsWith('utm_'))utm[k]=v.slice(0,200)});
+  const body={requestId:rid(),kind:'partner',name:d.name,email:d.email,company:d.company,role:d.role,country:d.country,phone:d.phone,portfolio:d.portfolio||'',
+    category:'Dubbing: '+d.track,budget:d.languages,timeline:d.platform,
+    message:`Dubbing request\nDeal: ${d.track}\nLanguage(s): ${d.languages}\nPlatform: ${d.platform}\n\n${d.message}`,
+    consent:true,marketingConsent:false,website:d.website||'',utm,pagePath:location.pathname,referrer:document.referrer.slice(0,500),elapsedMs:Date.now()-t0};
+  const btn=f.querySelector('button');btn.disabled=true;msg.textContent='Sending…';
+  try{
+    const r=await fetch('/api/inquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(j.error||'Something went wrong. Please try again.');
+    f.reset();msg.className='ok';msg.textContent=`Thank you. Your request ${j.reference?'('+j.reference+') ':''}is in. We will reply by email or WhatsApp.`;
+  }catch(err){msg.className='err';msg.textContent=err.message+' You can also write to partner@mythrafilm.com.'}
+  finally{btn.disabled=false}
+});
+}
+</script>
+</body>
+</html>

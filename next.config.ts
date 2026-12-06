@@ -17,6 +17,7 @@ const nextConfig: NextConfig = {
     ];
   },
   // The dragon egg experience is a static page in public/egg; serve it at /egg.
+  // The film dubbing / language licensing page is a static page in public/dubbing; serve it at /dubbing.
   // The cohort ads landing page is a static page in public/join; serve it at /join.
   // Its Pakistani Urdu version (PKR prices, QR payment) is public/join/pk, served at /join/pk.
   // (The old partner funnel that used to live at /join is now at /z1.)
@@ -28,6 +29,8 @@ const nextConfig: NextConfig = {
         { source: "/", destination: "/home/index.html" },
         { source: "/egg", destination: "/egg/index.html" },
         { source: "/egg/", destination: "/egg/index.html" },
+        { source: "/dubbing", destination: "/dubbing/index.html" },
+        { source: "/dubbing/", destination: "/dubbing/index.html" },
         { source: "/join", destination: "/join/index.html" },
         { source: "/join/", destination: "/join/index.html" },
         { source: "/join/pk", destination: "/join/pk/index.html" },
