@@ -28,6 +28,9 @@ const nextConfig: NextConfig = {
         // The homepage is the static "every world starts as an egg" page in public/home.
         // The previous React homepage is still available at /classic.
         { source: "/", destination: "/home/index.html" },
+        // Preview of the new cinematic homepage (not linked from the live site yet).
+        { source: "/v2", destination: "/v2/index.html" },
+        { source: "/v2/", destination: "/v2/index.html" },
         { source: "/join", destination: "/join/index.html" },
         { source: "/join/", destination: "/join/index.html" },
         { source: "/join/pk", destination: "/join/pk/index.html" },

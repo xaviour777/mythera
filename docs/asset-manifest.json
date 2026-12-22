@@ -1,0 +1,157 @@
+{
+  "project": "MYTHRA homepage v2",
+  "preview_route": "/v2",
+  "status_note": "No AI footage has been generated yet. All 'procedural' assets are real-time stand-ins built in code; replace per google-flow-prompts.md.",
+  "assets": [
+    {
+      "id": "A01",
+      "scene": "01 The Awakening",
+      "purpose": "Creature eye opens; establishes scale and mystery",
+      "current_source": "procedural",
+      "current_location": "public/v2/shaders.js STAGE (eye) + public/v2/poster-eye.jpg",
+      "replacement": "video loop behind #stage, poster kept",
+      "duration_s": 8,
+      "desktop_ratio": "16:9",
+      "mobile_ratio": "9:16",
+      "status": "pending external asset"
+    },
+    {
+      "id": "A02",
+      "scene": "01→02 Dive",
+      "purpose": "Camera travels into the pupil reflection",
+      "current_source": "procedural",
+      "current_location": "STAGE shader zoom (Z uniform)",
+      "replacement": "scroll-scrubbed video",
+      "duration_s": 6,
+      "desktop_ratio": "16:9",
+      "mobile_ratio": "9:16",
+      "status": "pending external asset"
+    },
+    {
+      "id": "A03",
+      "scene": "02 Universe",
+      "purpose": "Background for Originals",
+      "current_source": "procedural",
+      "current_location": "STAGE universe() + public/v2/poster-universe.jpg",
+      "replacement": "looping video + 3 depth PNGs",
+      "duration_s": 10,
+      "desktop_ratio": "21:9",
+      "mobile_ratio": "9:16",
+      "status": "pending external asset"
+    },
+    {
+      "id": "A04",
+      "scene": "02 Creature pass",
+      "purpose": "Flying creature over the valley",
+      "current_source": "procedural",
+      "current_location": "STAGE universe() silhouette",
+      "replacement": "alpha video composite",
+      "duration_s": 4,
+      "desktop_ratio": "16:9",
+      "mobile_ratio": "9:16",
+      "status": "pending external asset"
+    },
+    {
+      "id": "A05",
+      "scene": "03 Making layers",
+      "purpose": "8 real production stages of one shot",
+      "current_source": "temporary (derived from film poster in browser)",
+      "current_location": "app.js buildMaking()",
+      "replacement": "8 stills from the production",
+      "duration_s": 0,
+      "desktop_ratio": "16:9",
+      "mobile_ratio": "9:16",
+      "status": "pending external asset"
+    },
+    {
+      "id": "A06",
+      "scene": "04 Director plates",
+      "purpose": "4 matched worlds + outcome clips",
+      "current_source": "procedural",
+      "current_location": "shaders.js DIRECTOR",
+      "replacement": "video textures in director shader",
+      "duration_s": 6,
+      "desktop_ratio": "21:9",
+      "mobile_ratio": "4:5",
+      "status": "pending external asset"
+    },
+    {
+      "id": "A07",
+      "scene": "05 Creator vignettes",
+      "purpose": "5 illustrative creator scenes",
+      "current_source": "procedural canvas",
+      "current_location": "app.js drawCities()",
+      "replacement": "stills or 4s loops",
+      "duration_s": 4,
+      "desktop_ratio": "3:4",
+      "mobile_ratio": "3:4",
+      "status": "pending external asset"
+    },
+    {
+      "id": "A08",
+      "scene": "06 Studio concepts",
+      "purpose": "6 concept films, labelled as concepts",
+      "current_source": "procedural canvas",
+      "current_location": "app.js paintConcepts()",
+      "replacement": "video per concept",
+      "duration_s": 6,
+      "desktop_ratio": "16:9",
+      "mobile_ratio": "9:16",
+      "status": "pending external asset"
+    },
+    {
+      "id": "A09",
+      "scene": "07 Device renders",
+      "purpose": "Story on cinema/TV/phone/tablet",
+      "current_source": "CSS frames + film poster",
+      "current_location": "index.html #screens",
+      "replacement": "optional renders",
+      "duration_s": 0,
+      "desktop_ratio": "16:9",
+      "mobile_ratio": "9:16",
+      "status": "pending external asset"
+    },
+    {
+      "id": "A10",
+      "scene": "08 Wordmark reveal",
+      "purpose": "Everything gathers into the logo",
+      "current_source": "procedural canvas particles",
+      "current_location": "app.js buildParticles()",
+      "replacement": "alpha video after logo approval",
+      "duration_s": 5,
+      "desktop_ratio": "16:9",
+      "mobile_ratio": "9:16",
+      "status": "pending external asset"
+    },
+    {
+      "id": "S01",
+      "scene": "Sound",
+      "purpose": "Breath, wind, drone, UI",
+      "current_source": "Web Audio synthesis",
+      "current_location": "app.js Sound",
+      "replacement": "licensed/original stems",
+      "duration_s": 0,
+      "desktop_ratio": "-",
+      "mobile_ratio": "-",
+      "status": "pending external asset"
+    },
+    {
+      "id": "L01",
+      "scene": "Logo",
+      "purpose": "MYTHRA wordmark",
+      "current_source": "provisional type (Cormorant Garamond)",
+      "current_location": "index.html .mark",
+      "replacement": "approved SVG logo",
+      "duration_s": 0,
+      "desktop_ratio": "-",
+      "mobile_ratio": "-",
+      "status": "pending external asset"
+    }
+  ],
+  "existing_assets_used": [
+    {
+      "file": "public/images/film.webp",
+      "what": "The Mother's Monster poster (1280x720), already on the live site"
+    }
+  ]
+}
