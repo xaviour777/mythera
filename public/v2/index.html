@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400&family=Manrope:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="/v2/style.css">
+<script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"MYTHRA","url":"https://mythrafilm.com","slogan":"Create. Connect. Own.","email":"partner@mythrafilm.com","founder":{"@type":"Person","name":"Zahid Iqbal"}}</script>
 </head>
 <body>
@@ -114,7 +115,7 @@
         <a href="https://www.youtube.com/watch?v=dqCGNrQ6N_o" target="_blank" rel="noopener" data-track="film_play">Watch Film <span aria-hidden="true">↗</span></a>
         <a href="#story" data-track="film_story">Explore the Story <span aria-hidden="true">→</span></a>
         <a href="#making" data-track="film_making">Discover the Making <span aria-hidden="true">↓</span></a>
-        <a href="mailto:partner@mythrafilm.com?subject=Licensing%20inquiry%3A%20The%20Mother%27s%20Monster" data-track="licensing_request">Licensing Inquiry <span aria-hidden="true">↗</span></a>
+        <a href="mailto:partner@mythrafilm.com?subject=Licensing%20inquiry%3A%20The%20Mother%27s%20Monster" data-intent="license" data-track="licensing_request">Licensing Inquiry <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </div>
@@ -180,7 +181,7 @@
     </div>
     <div class="done-card" id="doneCard" role="status">
       <h3>You just directed your first scene.<span>What will you create next?</span></h3>
-      <a class="btn solid" href="/join" data-track="academy_cta_director">Explore MYTHRA Academy</a>
+      <div class="actions" style="margin-top:0"><button type="button" class="btn" id="shareScene" style="border-color:var(--violet)">Save my scene poster</button><a class="btn solid" href="/join" data-track="academy_cta_director">Explore MYTHRA Academy</a></div>
     </div>
   </div>
   <p class="dir-progress" id="dirProgress">Make 3 choices to finish your scene.</p>
@@ -199,7 +200,7 @@
     <svg class="paths" id="netPaths" aria-hidden="true"></svg>
     <div class="city-row" id="cityRow"></div>
   </div>
-  <div class="actions rv"><a class="btn" href="mailto:partner@mythrafilm.com?subject=MYTHRA%20Network%20interest" data-track="creator_interest">Explore the Network</a></div>
+  <div class="actions rv"><a class="btn" href="mailto:partner@mythrafilm.com?subject=MYTHRA%20Network%20interest" data-intent="create" data-track="creator_interest">Explore the Network</a></div>
 </section>
 
 <!-- SCENE 06 — MYTHRA STUDIOS -->
@@ -211,8 +212,8 @@
         <p class="eyebrow">MYTHRA Studios</p>
         <h2 class="h2" id="stuH" style="margin-top:16px">Imagine what your brand <em>could become.</em></h2>
         <div class="actions">
-          <a class="btn solid" href="mailto:partner@mythrafilm.com?subject=Commission%20a%20film" data-track="studios_commission">Commission a Film</a>
-          <a class="btn" href="mailto:partner@mythrafilm.com?subject=Brand%20partnership" data-track="studios_partnership">Explore Brand Partnerships</a>
+          <a class="btn solid" href="mailto:partner@mythrafilm.com?subject=Commission%20a%20film" data-intent="commission" data-track="studios_commission">Commission a Film</a>
+          <a class="btn" href="mailto:partner@mythrafilm.com?subject=Brand%20partnership" data-intent="partner" data-track="studios_partnership">Explore Brand Partnerships</a>
         </div>
       </div>
       <div>
@@ -233,7 +234,7 @@
       <ol class="dist-steps" id="distSteps">
         <li class="on"><b>01</b>Cinema</li><li><b>02</b>Television</li><li><b>03</b>Mobile</li><li><b>04</b>Streaming</li><li><b>05</b>Language editions</li>
       </ol>
-      <div class="actions"><a class="btn" href="mailto:partner@mythrafilm.com?subject=Distribution%20inquiry" data-track="distribution_cta">Explore Distribution</a></div>
+      <div class="actions"><a class="btn" href="mailto:partner@mythrafilm.com?subject=Distribution%20inquiry" data-intent="distribute" data-track="distribution_cta">Explore Distribution</a></div>
       <p class="note" style="margin-top:16px">Illustrative sequence. No distribution partner is implied.</p>
     </div>
     <div class="screens" id="screens" data-s="0" aria-hidden="true">
@@ -250,7 +251,8 @@
       <h2 class="h2" id="finH">The next story <em>could be yours.</em></h2>
       <div class="actions">
         <a class="btn solid" href="/join" data-track="cta_become_creator">Become a Creator</a>
-        <a class="btn" href="mailto:partner@mythrafilm.com?subject=Partner%20with%20MYTHRA" data-track="cta_partner">Partner With MYTHRA</a>
+        <a class="btn" href="mailto:partner@mythrafilm.com?subject=Partner%20with%20MYTHRA" data-intent="partner" data-track="cta_partner">Partner With MYTHRA</a>
+        <a class="btn ghost" href="mailto:partner@mythrafilm.com?subject=Partner%20deck" data-intent="deck" data-track="deck_request">Request the partner deck</a>
       </div>
     </div>
   </div>
@@ -261,9 +263,66 @@
   <div><a href="#top" class="mark" title="Provisional wordmark">MYTHRA</a><p class="tag">Create. Connect. Own.</p></div>
   <div><h5>Watch</h5><ul><li><a href="#originals">Originals</a></li><li><a href="https://www.youtube.com/watch?v=dqCGNrQ6N_o" target="_blank" rel="noopener">The Mother's Monster ↗</a></li><li><a href="#distribution">Distribution</a></li></ul></div>
   <div><h5>Create</h5><ul><li><a href="/join">Academy</a></li><li><a href="#director">Director Mode</a></li><li><a href="#network">Network</a><span class="soon">IN DEV</span></li></ul></div>
-  <div><h5>Own</h5><ul><li><a href="#studios">Studios</a></li><li><a href="mailto:partner@mythrafilm.com?subject=Licensing">Licensing</a></li><li><a href="mailto:partner@mythrafilm.com">partner@mythrafilm.com</a></li></ul></div>
+  <div><h5>Own</h5><ul><li><a href="#studios">Studios</a></li><li><a href="mailto:partner@mythrafilm.com?subject=Licensing" data-intent="license">Licensing</a></li><li><a href="mailto:partner@mythrafilm.com">partner@mythrafilm.com</a></li></ul></div>
   <div class="legal"><span>© 2026 MYTHRA · Original stories by Zahid Iqbal</span><span>Provisional wordmark · Preview build</span></div>
 </footer>
+
+
+<dialog class="sheet" id="inquiry" aria-labelledby="inqTitle">
+  <form method="dialog" class="sheet-close"><button aria-label="Close">CLOSE ✕</button></form>
+  <div class="sheet-body" id="inqBody">
+    <p class="eyebrow">Talk to the studio</p>
+    <h2 class="sheet-h" id="inqTitle">What brings you to MYTHRA?</h2>
+    <form id="inqForm" novalidate>
+      <div class="intents" role="radiogroup" aria-label="Your reason">
+        <label><input type="radio" name="intent" value="create"><span>Create<small>Bring a story, a skill or an audience</small></span></label>
+        <label><input type="radio" name="intent" value="commission"><span>Commission<small>A film for your brand</small></span></label>
+        <label><input type="radio" name="intent" value="license"><span>License<small>Characters, stories, products</small></span></label>
+        <label><input type="radio" name="intent" value="distribute"><span>Distribute<small>New markets and languages</small></span></label>
+        <label><input type="radio" name="intent" value="partner"><span>Partner<small>Brand or studio collaboration</small></span></label>
+        <label><input type="radio" name="intent" value="deck"><span>Partner deck<small>Request the deck</small></span></label>
+      </div>
+      <div class="fieldset" id="inqFields" hidden>
+        <label class="f full" data-for="message"><span id="msgLabel">What would you like to build with MYTHRA?</span><textarea name="message" rows="3" maxlength="4000"></textarea><small class="hint">At least 20 characters.</small></label>
+        <label class="f"><span>Full name</span><input name="name" autocomplete="name" required></label>
+        <label class="f"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="f" data-for="company"><span id="coLabel">Company</span><input name="company" autocomplete="organization"></label>
+        <label class="f" data-for="role"><span>Your role</span><input name="role" autocomplete="organization-title"></label>
+        <label class="f"><span>Country</span><input name="country" autocomplete="country-name" required></label>
+        <label class="f"><span>Phone / WhatsApp</span><input name="phone" type="tel" autocomplete="tel" placeholder="+92 300 0000000"></label>
+        <label class="check full"><input type="checkbox" name="consent"> MYTHRA may contact me about this request.</label>
+        <label class="check full"><input type="checkbox" name="marketingConsent"> Send me occasional MYTHRA news. Optional.</label>
+        <input class="honey" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="form-error full" id="inqError" role="alert"></p>
+        <div class="full sheet-foot"><button class="btn solid" type="submit" id="inqSend">Send</button><span class="note">Or email <a href="mailto:partner@mythrafilm.com">partner@mythrafilm.com</a></span></div>
+      </div>
+    </form>
+  </div>
+  <div class="sheet-body" id="inqDone" hidden role="status">
+    <p class="eyebrow">Received</p>
+    <h2 class="sheet-h">Your request is with the studio.</h2>
+    <p class="lead">Your reference is <strong id="inqRef"></strong>. The team replies by email, usually within 48 hours.</p>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="poster" aria-labelledby="posterTitle">
+  <form method="dialog" class="sheet-close"><button aria-label="Close">CLOSE ✕</button></form>
+  <div class="sheet-body poster-body">
+    <canvas id="posterCanvas" width="1080" height="1350" aria-label="Your scene poster"></canvas>
+    <div>
+      <p class="eyebrow" style="color:var(--violet)">Your scene</p>
+      <h2 class="sheet-h" id="posterTitle">Sign your first scene.</h2>
+      <label class="f"><span>Director's name on the poster</span><input id="posterName" maxlength="40" autocomplete="name" placeholder="Your name"></label>
+      <div class="actions" style="margin-top:16px"><button class="btn solid" type="button" id="posterSave">Download poster</button><button class="btn" type="button" id="posterShare" hidden>Share</button></div>
+      <form id="hdForm" class="hd" novalidate>
+        <p class="note" style="text-transform:none;letter-spacing:.02em;font-size:12px;margin:22px 0 10px">Want the HD version and MYTHRA Academy news? Leave your email.</p>
+        <div class="hd-row"><input name="email" type="email" autocomplete="email" placeholder="you@email.com" aria-label="Email"><button class="btn" type="submit">Unlock HD</button></div>
+        <input class="honey" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="form-error" id="hdError" role="alert"></p>
+      </form>
+    </div>
+  </div>
+</dialog>
 
 <script type="module" src="/v2/app.js"></script>
 </body>

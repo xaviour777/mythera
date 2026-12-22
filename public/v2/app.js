@@ -548,3 +548,130 @@ if (POSTER && stage) { const now = performance.now(); S.open = 1; drawStage(now,
 addEventListener('resize', () => { conceptsSize = ''; finalSize = ''; const svg = $('#netPaths'); if (svg) svg.innerHTML = ''; }, { passive: true });
 requestAnimationFrame(() => document.body.classList.add('ready'));
 syncSoundButtons();
+
+// =====================================================================
+// Inquiry sheet: one form, fields change by intent, delivered to /api/inquiries (GoHighLevel)
+// =====================================================================
+const INTENTS = {
+  create: { kind: 'creator', category: 'Create with MYTHRA', msg: 'Your story, craft or idea', co: 'Creative focus', role: false, brief: true },
+  commission: { kind: 'partner', category: 'Commission a film', msg: 'What should the film do for your brand?', co: 'Company', role: true, brief: true },
+  license: { kind: 'partner', category: 'Licensing', msg: 'What would you like to license, and where?', co: 'Company', role: true, brief: true },
+  distribute: { kind: 'partner', category: 'Distribution', msg: 'Which territories, languages or platforms?', co: 'Company', role: true, brief: true },
+  partner: { kind: 'partner', category: 'Brand partnership', msg: 'What would you like to build with MYTHRA?', co: 'Company', role: true, brief: true },
+  deck: { kind: 'deck', category: 'Partner deck', msg: 'Anything we should know? (optional)', co: 'Company', role: true, brief: false },
+};
+const inq = $('#inquiry'), inqForm = $('#inqForm'), inqFields = $('#inqFields'), inqErr = $('#inqError');
+let inqOpened = 0, inqId = '';
+const canDialog = typeof HTMLDialogElement === 'function' && inq && typeof inq.showModal === 'function';
+function pickIntent(v) {
+  const it = INTENTS[v]; if (!it) return; inqFields.hidden = false;
+  $('#msgLabel').textContent = it.msg; $('#coLabel').textContent = it.co;
+  inqForm.querySelector('[data-for="role"]').style.display = it.role ? '' : 'none';
+  inqForm.querySelector('.hint').style.display = it.brief ? '' : 'none';
+  $('#inqSend').textContent = v === 'deck' ? 'Request the deck' : 'Send to the studio';
+}
+inqForm?.addEventListener('change', (e) => { if (e.target.name === 'intent') { pickIntent(e.target.value); inqErr.textContent = ''; } });
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-intent]'); if (!a || !canDialog) return; e.preventDefault();
+  $('#inqBody').hidden = false; $('#inqDone').hidden = true; inqErr.textContent = '';
+  const r = inqForm.querySelector(`input[name="intent"][value="${a.dataset.intent}"]`); if (r) { r.checked = true; pickIntent(r.value); }
+  inqOpened = Date.now(); inqId = crypto.randomUUID ? crypto.randomUUID() : '00000000-0000-4000-8000-' + String(Date.now()).padStart(12, '0').slice(-12);
+  inq.showModal(); track('inquiry_open', { intent: a.dataset.intent });
+});
+async function postLead(body) {
+  const url = new URL(location.href);
+  const utm = Object.fromEntries(['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].map((k) => [k, (url.searchParams.get(k) || '').slice(0, 200)]));
+  const r = await fetch('/api/inquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ portfolio: '', budget: '', timeline: '', company: '', role: '', country: '', message: '', phone: '', website: '', ...body, utm, pagePath: location.pathname, referrer: document.referrer ? new URL(document.referrer).origin : '' }) });
+  let j = {}; try { j = await r.json(); } catch {}
+  if (!r.ok) throw new Error(j.error || 'Your request could not be sent. Please try again or email partner@mythrafilm.com.');
+  return j;
+}
+inqForm?.addEventListener('submit', async (e) => {
+  e.preventDefault(); inqErr.textContent = '';
+  const f = new FormData(inqForm); const v = f.get('intent'); const it = INTENTS[v];
+  const g = (k) => String(f.get(k) || '').trim();
+  const fail = (m) => { inqErr.textContent = m; };
+  if (!it) return fail('Choose what brings you here.');
+  if (it.brief && g('message').length < 20) return fail('Please describe it in at least 20 characters.');
+  if (g('name').length < 2) return fail('Please enter your name.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(g('email'))) return fail('Please enter a valid email.');
+  if (g('company').length < 2) return fail(`Please fill in: ${it.co}.`);
+  if (it.role && g('role').length < 2) return fail('Please add your role.');
+  if (g('country').length < 2) return fail('Please add your country.');
+  if (!/^\+[1-9][\d\s()-]{6,20}$/.test(g('phone'))) return fail('Please add a phone / WhatsApp number with country code, e.g. +92…');
+  if (!f.get('consent')) return fail('Please confirm we may contact you about this request.');
+  const btn = $('#inqSend'); btn.disabled = true; const label = btn.textContent; btn.textContent = 'Sending…';
+  try {
+    const j = await postLead({ requestId: inqId, kind: it.kind, category: it.category, name: g('name'), email: g('email'), company: g('company'), role: it.role ? g('role') : '', country: g('country'), message: g('message'), phone: g('phone'), consent: true, marketingConsent: !!f.get('marketingConsent'), website: g('website'), elapsedMs: Date.now() - inqOpened });
+    $('#inqRef').textContent = 'MYT-' + (j.reference || inqId.slice(0, 8).toUpperCase());
+    $('#inqBody').hidden = true; $('#inqDone').hidden = false; track('inquiry_submit', { intent: v });
+  } catch (err) { fail(err.message); }
+  finally { btn.disabled = false; btn.textContent = label; }
+});
+
+// =====================================================================
+// Direct and Share: a poster of the visitor's own shot
+// =====================================================================
+const posterDlg = $('#poster'), pc = $('#posterCanvas');
+let shot = null, posterOpened = 0;
+function captureShot() {
+  if (!director) return null;
+  const r = dirCanvas.getBoundingClientRect(), fit = dirSize.fit, w = 1800, h = Math.round(1800 * r.height / Math.max(1, r.width));
+  dirSize.fit = () => { dirCanvas.width = w; dirCanvas.height = h; return [w, h]; };
+  try { drawDirector(performance.now(), 16); } finally { dirSize.fit = fit; }
+  const c = document.createElement('canvas'); c.width = dirCanvas.width; c.height = dirCanvas.height; c.getContext('2d').drawImage(dirCanvas, 0, 0); return c;
+}
+function choiceLine() {
+  const g = (ctl) => $(`[data-ctl="${ctl}"] button[aria-pressed="true"]`)?.textContent || '';
+  return ['world', 'camera', 'time', 'mood', 'weather', 'outcome'].map(g).filter(Boolean).join(' · ');
+}
+function renderPoster(canvas, scale = 1) {
+  const W = 1080 * scale, H = 1350 * scale, x = canvas.getContext('2d'); canvas.width = W; canvas.height = H;
+  x.fillStyle = '#050505'; x.fillRect(0, 0, W, H);
+  if (shot) { const sh = shot.height, sw = Math.min(shot.width, sh * 1.2); const sx = (shot.width - sw) / 2; x.drawImage(shot, sx, 0, sw, sh, 0, 0, W, W / 1.2); }
+  const g = x.createLinearGradient(0, W / 1.2 - 220 * scale, 0, W / 1.2); g.addColorStop(0, 'rgba(5,5,5,0)'); g.addColorStop(1, '#050505'); x.fillStyle = g; x.fillRect(0, 0, W, W / 1.2);
+  const name = ($('#posterName').value || '').trim().slice(0, 40);
+  const L = 72 * scale; let y = W / 1.2 + 40 * scale;
+  x.fillStyle = '#775BFF'; x.font = `${22 * scale}px "JetBrains Mono", monospace`; x.fillText(`A MYTHRA SCENE · SC 04 · TK ${D.take}`, L, y);
+  x.fillStyle = '#F5F1E8'; x.font = `500 ${78 * scale}px "Cormorant Garamond", Georgia, serif`; y += 92 * scale;
+  x.fillText('Directed by', L, y); y += 84 * scale; x.font = `italic 500 ${78 * scale}px "Cormorant Garamond", Georgia, serif`; x.fillStyle = '#D6B578';
+  let nm = name || 'you'; while (x.measureText(nm).width > W - 2 * L && nm.length > 3) nm = nm.slice(0, -2) + '…'; x.fillText(nm, L, y);
+  x.fillStyle = 'rgba(245,241,232,.7)'; x.font = `${20 * scale}px "JetBrains Mono", monospace`; y += 58 * scale; x.fillText(choiceLine(), L, y);
+  x.fillStyle = '#F5F1E8'; x.font = `600 ${30 * scale}px "Cormorant Garamond", Georgia, serif`; if ('letterSpacing' in x) x.letterSpacing = `${12 * scale}px`;
+  x.fillText('MYTHRA', L, H - 64 * scale); if ('letterSpacing' in x) x.letterSpacing = '0px';
+  x.fillStyle = 'rgba(245,241,232,.6)'; x.font = `${18 * scale}px "JetBrains Mono", monospace`; x.textAlign = 'right'; x.fillText('mythrafilm.com', W - L, H - 66 * scale); x.textAlign = 'left';
+  x.strokeStyle = 'rgba(245,241,232,.18)'; x.lineWidth = 2 * scale; x.strokeRect(24 * scale, 24 * scale, W - 48 * scale, H - 48 * scale);
+}
+const posterBlob = (scale) => new Promise((res) => { const c = document.createElement('canvas'); renderPoster(c, scale); c.toBlob(res, 'image/png'); });
+const download = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+$('#shareScene')?.addEventListener('click', async () => {
+  shot = captureShot(); renderPoster(pc, 1); posterOpened = Date.now();
+  if (canDialog) posterDlg.showModal(); track('poster_open');
+  try { const b = await posterBlob(1); const file = new File([b], 'mythra-scene.png', { type: 'image/png' }); $('#posterShare').hidden = !(navigator.canShare && navigator.canShare({ files: [file] })); } catch {}
+});
+$('#posterName')?.addEventListener('input', () => renderPoster(pc, 1));
+$('#posterSave')?.addEventListener('click', async () => { download(await posterBlob(1), 'mythra-scene.png'); track('poster_download'); });
+$('#posterShare')?.addEventListener('click', async () => {
+  const b = await posterBlob(1); const file = new File([b], 'mythra-scene.png', { type: 'image/png' });
+  try { await navigator.share({ files: [file], title: 'My MYTHRA scene', text: 'I just directed my first scene on mythrafilm.com' }); track('poster_share'); } catch {}
+});
+$('#hdForm')?.addEventListener('submit', async (e) => {
+  e.preventDefault(); const err = $('#hdError'); err.textContent = '';
+  const f = new FormData(e.target); const email = String(f.get('email') || '').trim(); const name = ($('#posterName').value || '').trim();
+  if (name.length < 2) { err.textContent = 'Add your name to the poster first.'; $('#posterName').focus(); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Please enter a valid email.'; return; }
+  const btn = e.target.querySelector('button'); btn.disabled = true;
+  try {
+    await postLead({ requestId: crypto.randomUUID(), kind: 'audience', category: 'Director Mode: scene poster', name, email, consent: true, marketingConsent: true, website: String(f.get('website') || ''), elapsedMs: Date.now() - posterOpened });
+    download(await posterBlob(2), 'mythra-scene-hd.png'); err.style.color = 'var(--gold)'; err.textContent = 'HD poster downloaded. You will get MYTHRA Academy news by email.'; track('poster_hd_unlock');
+  } catch (x) { err.style.color = ''; err.textContent = x.message; }
+  finally { btn.disabled = false; }
+});
+
+// iPhone: motion sensors need a tap to allow
+awaken.addEventListener('touchstart', () => { const D0 = window.DeviceOrientationEvent; if (D0 && typeof D0.requestPermission === 'function' && !awaken.dataset.asked) { awaken.dataset.asked = 1; D0.requestPermission().catch(() => {}); } }, { passive: true });
+
+// keep keyboard focus inside the open mobile menu
+drawer.addEventListener('keydown', (e) => { if (e.key !== 'Tab') return; const f = $$('a,button', drawer); const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } });

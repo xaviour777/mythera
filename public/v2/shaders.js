@@ -234,7 +234,7 @@ vec3 world(vec2 p,float w){
   float base=GY-(FS-1.)*.12;
   if(p.y<base){float sx=(p.x-FX+(p.y-base)*.55)/(.04*FS+(base-p.y)*.25);c*=1.-.6*FA*exp(-sx*sx)*smoothstep(0.,-.02,p.y-base)*exp(-(base-p.y)*5.);}
   // stylized: flat bands and ink lines
-  if(w>1.5&&w<2.5){c=floor(c*5.+.5)/5.;float ink=smoothstep(.004,0.,abs(fd))+smoothstep(.004,0.,abs(dd))+smoothstep(.003,0.,abs(fr));c=mix(c,vec3(.08,.06,.1),clamp(ink,0.,1.));}
+  if(w>1.5&&w<2.5){if(p.y<-.1||fd<.01||fr<0.)c=floor(c*5.+.5)/5.;float ink=smoothstep(.004,0.,abs(fd))+smoothstep(.004,0.,abs(dd))+smoothstep(.003,0.,abs(fr));c=mix(c,vec3(.08,.06,.1),clamp(ink,0.,1.));}
   return c;
 }
 
